@@ -1,0 +1,205 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { motion } from "motion/react";
+import { 
+  Github, 
+  Mail, 
+  Phone, 
+  ExternalLink, 
+  Brain, 
+  Code2, 
+  Smartphone, 
+  Palette,
+  Briefcase
+} from "lucide-react";
+
+export default function App() {
+  const openLink = (url: string) => {
+    window.open(url, "_blank");
+  };
+
+  return (
+    <div className="relative min-h-screen selection:bg-brand-accent selection:text-brand-bg bg-brand-bg text-white overflow-x-hidden">
+      {/* Background Glows */}
+      <div className="bg-glow w-[400px] h-[400px] -top-24 -right-24" />
+      <div className="bg-glow w-[500px] h-[500px] -bottom-32 -left-32 opacity-60" />
+
+      {/* Navigation */}
+      <nav className="relative z-50 w-full px-6 sm:px-10 py-6 flex justify-between items-center border-b border-white/5 bg-brand-bg/20 backdrop-blur-md">
+        <div className="text-xl font-display font-bold tracking-tight">
+          <span className="text-brand-accent">Khôi</span> Dev
+        </div>
+        <div className="hidden sm:flex gap-8 text-xs uppercase tracking-widest text-brand-muted font-medium">
+          {["About", "Skills", "Project", "Works"].map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-brand-accent transition-colors">
+              {item}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* Main Content Grid */}
+      <main className="relative z-10 max-w-6xl mx-auto px-6 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        {/* Left Sidebar (Profile & Skills) */}
+        <div className="lg:col-span-4 space-y-8">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="glass-card p-8 flex flex-col items-center text-center"
+          >
+            <div className="relative mb-6">
+              <div className="absolute inset-0 rounded-full accent-glow animate-pulse" />
+              <img
+                src="https://i.postimg.cc/cCGYhyfd/avatar-jpg.jpg"
+                alt="Trần Đình Khôi"
+                referrerPolicy="no-referrer"
+                className="w-32 h-32 rounded-full border-2 border-brand-accent relative z-10 object-cover"
+              />
+            </div>
+            <h1 className="text-3xl font-display font-bold mb-2 tracking-tight">Trần Đình Khôi</h1>
+            <p className="text-brand-accent text-sm font-medium tracking-wide mb-6 uppercase">
+              Web • Mobile • UI/UX • AI
+            </p>
+            
+            <div className="w-full h-px bg-white/5 mb-6" />
+            
+            <div className="w-full space-y-4 text-left text-sm">
+              <div className="flex justify-between items-center">
+                <span className="text-brand-muted flex items-center gap-2"><Smartphone size={14}/> University</span>
+                <span className="font-medium text-right">Nam Can Tho Uni</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-brand-muted flex items-center gap-2 font-medium">Year</span>
+                <span className="font-medium">Junior (Year 3)</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-brand-muted flex items-center gap-2"><Mail size={14}/> Email</span>
+                <span className="text-xs font-medium">s233196@nctu.edu.vn</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-brand-muted flex items-center gap-2"><Phone size={14}/> Phone</span>
+                <span className="font-medium">0862 224 590</span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 }}
+            className="glass-card p-6"
+            id="skills"
+          >
+            <h2 className="text-xs font-bold text-brand-accent uppercase tracking-widest mb-6 flex items-center gap-2">
+              <Palette size={14} /> Skills & Stack
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "HTML/CSS", "JavaScript", "Java", "Android", 
+                "UI/UX Design", "Git/GitHub", "SQLite", "AI Tools"
+              ].map(skill => (
+                <span key={skill} className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-medium hover:border-brand-accent transition-colors cursor-default">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Right Content */}
+        <div className="lg:col-span-8 space-y-8">
+          {/* About */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-card p-8"
+            id="about"
+          >
+            <h2 className="text-xs font-bold text-brand-accent uppercase tracking-widest mb-4 flex items-center gap-2">
+              <Brain size={14}/> About
+            </h2>
+            <p className="text-brand-muted leading-relaxed text-sm md:text-base">
+              Tôi là sinh viên CNTT đam mê lĩnh vực phát triển Web & Mobile. 
+              Với tư duy kết hợp giữa logic và sáng tạo, tôi luôn nỗ lực tạo ra các sản phẩm 
+              có trải nghiệm người dùng (UI/UX) tốt nhất. Mục tiêu hiện tại của tôi là 
+              được thực tập và tham gia các dự án thực tế để trau dồi kinh nghiệm chuyên môn.
+            </p>
+          </motion.div>
+
+          {/* Project */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-card p-8"
+            id="project"
+          >
+            <h2 className="text-xs font-bold text-brand-accent uppercase tracking-widest mb-6 flex items-center gap-2">
+              <Briefcase size={14} /> Primary Project
+            </h2>
+            <div className="p-6 bg-white/[0.02] border border-brand-accent/10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-6 group hover:border-brand-accent/30 transition-colors">
+              <div className="flex items-center gap-5 w-full">
+                <div className="p-4 bg-brand-accent/10 rounded-xl text-brand-accent">
+                  <Code2 size={24} />
+                </div>
+                <div>
+                  <div className="font-display font-bold text-xl mb-1">Library Management System</div>
+                  <div className="text-xs text-brand-muted">CRUD • Borrow/Return • Android • SQLite</div>
+                </div>
+              </div>
+              <button 
+                className="whitespace-nowrap text-xs px-5 py-2.5 border border-brand-accent/50 rounded-lg text-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-all font-bold uppercase tracking-wider"
+              >
+                View Details
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Exercises Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="works">
+            {[
+              { id: '1wxdlhTgEIKMOYdXX-263Q9DahWUQTCYM', title: "Phân tích Logo", category: "Exercise 01" },
+              { id: '1rZh7ujDVMmDfPSHJqIa4pVFvXCHmox_t', title: "Blog Công Nghệ", category: "Exercise 02" },
+              { id: '1qqyO9mM1pwK4DuZJnogjKggom6uf4TGc', title: "Ý tưởng Logo", category: "Exercise 03" },
+              { id: '1XBS2f1W6Hk5mE-l3O2oKs3Afzs88QrBn', title: "Nhiếp Ảnh Art", category: "Exercise 04" },
+              { id: '1RKZC_BK7DoWFwj-FzDpxNdTa9tnO9vE-', title: "Sứ mệnh & Tầm nhìn", category: "Exercise 05" },
+              { id: '1czZNXuv8xwlzJFv98mxlesGLbX5Zf9SJ', title: "Thiết kế Logo", category: "Exercise 06" }
+            ].map((work) => (
+              <motion.div
+                key={work.title}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -5 }}
+                onClick={() => openLink(`https://drive.google.com/file/d/${work.id}/view?usp=sharing`)}
+                className="glass-card p-5 flex flex-col justify-between group cursor-pointer border-l-4 border-l-transparent hover:border-l-brand-accent"
+              >
+                <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest mb-2 font-display">
+                  {work.category}
+                </div>
+                <div className="font-bold text-sm mb-4 group-hover:text-brand-accent transition-colors">
+                  {work.title}
+                </div>
+                <div className="text-[10px] text-brand-accent font-bold opacity-60 group-hover:opacity-100 transition-all flex items-center gap-1 uppercase tracking-wider">
+                  Drive <ExternalLink size={10} />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 w-full py-8 mt-10 text-center border-t border-white/5 bg-black/20">
+        <p className="text-[10px] text-brand-muted uppercase tracking-[0.3em] font-medium">
+          © {new Date().getFullYear()} <span className="text-white">Trần Đình Khôi</span> • Designed for the Future
+        </p>
+      </footer>
+    </div>
+  );
+}
